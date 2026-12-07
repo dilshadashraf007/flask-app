@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Prepare SMS · SchoolDesk{% endblock %}{% block content %}
+<div class="row justify-content-center"><div class="col-xl-7 col-lg-9"><div class="mb-3"><div class="section-kicker">Android SIM messaging</div><h2 class="mb-1">Prepare parent SMS</h2><p class="text-muted">This opens the phone's messaging app. The message is not sent until you tap Send on the Android phone.</p></div>
+<div class="card"><div class="card-body"><div class="row g-3 mb-3"><div class="col-sm-6"><div class="text-muted small">STUDENT</div><strong>{{ student.name }}</strong></div><div class="col-sm-6"><div class="text-muted small">ADMISSION NO.</div><strong>{{ student.admission_no }}</strong></div></div>
+{% if phone %}<label class="form-label">Parent mobile number</label><input class="form-control mb-3" value="{{ phone }}" readonly><label class="form-label">Message</label><textarea class="form-control mb-3" id="smsMessage" rows="5" maxlength="1000">{{ message }}</textarea>
+<div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-primary" id="openSms">Open Android SMS app</button><button type="button" class="btn btn-outline-secondary" id="copySms">Copy message</button><a class="btn btn-light" href="{{ url_for('students') }}">Back</a></div>
+<div class="alert alert-warning mt-3 mb-0">Choose your SIM if prompted, review the recipient and message, then tap Send. SMS charges depend on your SIM plan.</div>
+{% else %}<div class="alert alert-danger">This student's guardian phone number is missing or invalid. Update the student record with a valid mobile number before preparing an SMS.</div><a class="btn btn-outline-primary" href="{{ url_for('students') }}">Back to students</a>{% endif %}
+</div></div></div></div>{% endblock %}
+{% block scripts %}{% if phone %}<script>
+document.getElementById('openSms').addEventListener('click',function(){const body=encodeURIComponent(document.getElementById('smsMessage').value);window.location.href='sms:{{ phone }}?body='+body;});
+document.getElementById('copySms').addEventListener('click',async function(){try{await navigator.clipboard.writeText(document.getElementById('smsMessage').value);this.textContent='Copied';}catch(e){alert('Copy is unavailable in this browser.');}});
+</script>{% endif %}{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}SMS help · SchoolDesk{% endblock %}{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8"><div class="section-kicker">No gateway · No API · No Twilio</div><h2>SIM-based SMS setup</h2>
+<div class="card card-body mb-3"><h5>How this works</h5><ol class="mb-0"><li>Open SchoolDesk on an Android phone using Chrome.</li><li>Open Students or Attendance and tap Prepare SMS.</li><li>Android opens the default messaging app with recipient and message filled in.</li><li>Choose the SIM (if asked), review the message and tap Send.</li></ol></div>
+<div class="alert alert-warning">This method is not automatic. A website cannot silently send SMS from a SIM. It also does not provide delivery reports or bulk SMS. Do not send confidential student information to an unverified number.</div></div></div>{% endblock %}
